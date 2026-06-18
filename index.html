@@ -35,18 +35,17 @@
 				--card-2: #182040;
 				--border: #1e2848;
 				--gold: #d4a843;
-				--gold-bright: #e8bd5c;
-				--gold-dim: #7a6020;
+				--gold-b: #e8bd5c;
+				--gold-d: #7a6020;
 				--cream: #ede8d8;
-				--cream-dim: #bfb89e;
+				--cream-d: #bfb89e;
 				--muted: #596080;
-				--hold-bg: #2a0f0f;
-				--hold: #e07070;
-				--hold-border: #5a1c1c;
-				--review: #1a1035;
-				--review-fg: #9b70d8;
-				--new-fg: #5a9fcc;
-				--ret-fg: #5ab87a;
+				--hbg: #2a0f0f;
+				--hfg: #e07070;
+				--hb: #5a1c1c;
+				--rfg: #9b70d8;
+				--nfg: #5a9fcc;
+				--retfg: #5ab87a;
 			}
 			html,
 			body {
@@ -72,7 +71,7 @@
 				overflow: hidden;
 			}
 
-			/* ─── Header ─── */
+			/* Header */
 			#hdr {
 				padding: max(env(safe-area-inset-top), 14px) 20px 10px;
 				display: flex;
@@ -88,7 +87,7 @@
 				letter-spacing: 0.12em;
 				text-transform: uppercase;
 			}
-			#stats-btn {
+			#sbtn {
 				background: none;
 				border: 1px solid var(--border);
 				border-radius: 8px;
@@ -99,27 +98,27 @@
 				font-family: inherit;
 				transition: 0.2s;
 			}
-			#stats-btn:active {
+			#sbtn:active {
 				background: var(--border);
 				color: var(--cream);
 			}
 
-			/* ─── Progress ─── */
-			#prog-track {
+			/* Progress */
+			#pt {
 				height: 2px;
 				background: var(--border);
 				margin: 2px 20px 0;
 				border-radius: 2px;
 				flex-shrink: 0;
 			}
-			#prog-fill {
+			#pf {
 				height: 100%;
-				background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+				background: linear-gradient(90deg, var(--gold-d), var(--gold));
 				border-radius: 2px;
 				transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 				min-width: 2px;
 			}
-			#sess-row {
+			#sr {
 				display: flex;
 				justify-content: space-between;
 				padding: 7px 20px 0;
@@ -129,8 +128,8 @@
 				letter-spacing: 0.03em;
 			}
 
-			/* ─── Card ─── */
-			#card-wrap {
+			/* Card */
+			#cw {
 				flex: 1;
 				display: flex;
 				align-items: center;
@@ -170,7 +169,7 @@
 			#card::-webkit-scrollbar {
 				display: none;
 			}
-			.c-meta {
+			.cmeta {
 				font-size: 10px;
 				color: var(--muted);
 				letter-spacing: 0.12em;
@@ -189,19 +188,18 @@
 				padding: 2px 7px;
 				border-radius: 10px;
 			}
-			.b-new {
+			.bnew {
 				background: rgba(90, 159, 204, 0.15);
-				color: var(--new-fg);
+				color: var(--nfg);
 			}
-			.b-rev {
+			.brev {
 				background: rgba(155, 112, 216, 0.15);
-				color: var(--review-fg);
+				color: var(--rfg);
 			}
-			.b-ret {
+			.bret {
 				background: rgba(90, 184, 122, 0.15);
-				color: var(--ret-fg);
+				color: var(--retfg);
 			}
-
 			.yoruba {
 				font-family: "Cormorant Garamond", Georgia, serif;
 				font-size: clamp(16px, 4.8vw, 21px);
@@ -209,15 +207,6 @@
 				color: var(--gold);
 				margin-bottom: 18px;
 			}
-			.yoruba-sent {
-				display: block;
-			}
-			.yoruba-sent + .yoruba-sent {
-				margin-top: 10px;
-				padding-top: 10px;
-				border-top: 1px dashed rgba(212, 168, 67, 0.2);
-			}
-
 			.divider {
 				height: 1px;
 				background: linear-gradient(
@@ -229,8 +218,7 @@
 				);
 				margin: 0 0 18px;
 			}
-
-			.translation {
+			.transl {
 				font-size: 14px;
 				line-height: 1.78;
 				color: var(--cream);
@@ -240,14 +228,14 @@
 			.meaning {
 				font-size: 13px;
 				line-height: 1.65;
-				color: var(--cream-dim);
+				color: var(--cream-d);
 				font-style: italic;
 			}
 			.meaning:empty {
 				display: none;
 			}
 
-			/* ─── Empty state ─── */
+			/* Empty state */
 			#empty {
 				display: none;
 				text-align: center;
@@ -257,25 +245,25 @@
 				justify-content: center;
 				height: 100%;
 			}
-			.e-icon {
+			.eico {
 				font-size: 52px;
 				margin-bottom: 14px;
 			}
-			.e-title {
+			.etit {
 				font-family: "Cormorant Garamond", serif;
 				font-size: 26px;
 				color: var(--gold);
 				margin-bottom: 10px;
 				font-weight: 600;
 			}
-			.e-msg {
+			.emsg {
 				font-size: 14px;
 				line-height: 1.7;
 				color: var(--muted);
 				max-width: 280px;
 				margin: 0 auto 20px;
 			}
-			.e-btn {
+			.ebtn {
 				background: var(--border);
 				border: none;
 				border-radius: 12px;
@@ -287,7 +275,7 @@
 				font-weight: 500;
 			}
 
-			/* ─── Bottom bar ─── */
+			/* Buttons */
 			#btns {
 				padding: 8px 16px;
 				padding-bottom: max(env(safe-area-inset-bottom), 14px);
@@ -312,49 +300,49 @@
 				-webkit-user-select: none;
 				user-select: none;
 			}
-			#b-prev {
+			#bprev {
 				background: var(--surface);
 				color: var(--muted);
 				border-color: var(--border);
 			}
-			#b-prev:not(:disabled):active {
+			#bprev:not(:disabled):active {
 				background: var(--card-2);
 				color: var(--cream);
 			}
-			#b-prev:disabled {
+			#bprev:disabled {
 				opacity: 0.22;
 				cursor: default;
 			}
-			#b-hold {
-				background: var(--hold-bg);
-				color: var(--hold);
-				border-color: var(--hold-border);
+			#bhold {
+				background: var(--hbg);
+				color: var(--hfg);
+				border-color: var(--hb);
 			}
-			#b-hold:active {
+			#bhold:active {
 				background: #3c1414;
 			}
-			#b-hold:disabled {
+			#bhold:disabled {
 				opacity: 0.22;
 				cursor: default;
 			}
-			#b-next {
+			#bnext {
 				background: #0c1e30;
-				color: var(--new-fg);
+				color: var(--nfg);
 				border-color: #183050;
 			}
-			#b-next:active {
+			#bnext:active {
 				background: #143050;
 			}
-			#b-next:disabled {
+			#bnext:disabled {
 				opacity: 0.22;
 				cursor: default;
 			}
 
-			/* ─── Footer ─── */
+			/* Footer */
 			#ftr {
 				text-align: center;
 				font-size: 10.5px;
-				color: var(--gold-dim);
+				color: var(--gold-d);
 				padding: 2px 16px 10px;
 				flex-shrink: 0;
 				display: flex;
@@ -363,23 +351,25 @@
 				gap: 8px;
 				letter-spacing: 0.04em;
 			}
-			.stor-dot {
+			.sdot {
 				width: 5px;
 				height: 5px;
 				border-radius: 50%;
-				background: var(--ret-fg);
 				flex-shrink: 0;
-				opacity: 0.7;
+				opacity: 0.8;
 			}
-			.stor-dot.warn {
+			.sdot.cloud {
+				background: #5ab87a;
+			}
+			.sdot.local {
 				background: #e0a040;
 			}
-			.stor-dot.err {
-				background: var(--hold);
+			.sdot.none {
+				background: var(--hfg);
 			}
 
-			/* ─── Stats modal ─── */
-			#overlay {
+			/* Stats panel */
+			#ov {
 				position: fixed;
 				inset: 0;
 				background: rgba(0, 0, 0, 0.72);
@@ -390,10 +380,10 @@
 				align-items: flex-end;
 				justify-content: center;
 			}
-			#overlay.on {
+			#ov.on {
 				display: flex;
 			}
-			#panel {
+			#pan {
 				background: var(--surface);
 				border: 1px solid var(--border);
 				border-radius: 24px 24px 0 0;
@@ -401,21 +391,21 @@
 				width: 100%;
 				max-width: 500px;
 			}
-			.p-handle {
+			.ph {
 				width: 36px;
 				height: 4px;
 				background: var(--border);
 				border-radius: 2px;
 				margin: 0 auto 18px;
 			}
-			.p-title {
+			.pt {
 				font-family: "Cormorant Garamond", serif;
 				font-size: 22px;
 				color: var(--gold);
 				margin-bottom: 14px;
 				font-weight: 600;
 			}
-			.stat {
+			.sr2 {
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
@@ -423,22 +413,22 @@
 				border-bottom: 1px solid var(--border);
 				font-size: 14px;
 			}
-			.stat:last-of-type {
+			.sr2:last-of-type {
 				border-bottom: none;
 			}
-			.stat-l {
+			.sl {
 				color: var(--muted);
 			}
-			.stat-v {
+			.sv {
 				color: var(--cream);
 				font-weight: 500;
 			}
-			.p-acts {
+			.pacts {
 				display: flex;
 				gap: 10px;
 				margin-top: 18px;
 			}
-			.p-btn {
+			.pbtn {
 				flex: 1;
 				padding: 12px;
 				border-radius: 12px;
@@ -449,23 +439,23 @@
 				font-weight: 500;
 				transition: 0.18s;
 			}
-			.p-btn.sec {
+			.pbtn.sec {
 				background: var(--card);
 				color: var(--muted);
 			}
-			.p-btn.sec:active {
+			.pbtn.sec:active {
 				background: var(--border);
 			}
-			.p-btn.danger {
-				background: var(--hold-bg);
-				color: var(--hold);
-				border-color: var(--hold-border);
+			.pbtn.danger {
+				background: var(--hbg);
+				color: var(--hfg);
+				border-color: var(--hb);
 			}
-			.p-btn.danger:active {
+			.pbtn.danger:active {
 				background: #3c1414;
 			}
 
-			/* ─── Toast ─── */
+			/* Toast */
 			#toast {
 				position: fixed;
 				bottom: 90px;
@@ -488,7 +478,7 @@
 				transform: translateX(-50%) translateY(0);
 			}
 
-			/* ─── Animations ─── */
+			/* Animations */
 			@keyframes sR {
 				from {
 					transform: translateX(28px);
@@ -520,7 +510,7 @@
 				.aL {
 					animation: none;
 				}
-				#prog-fill {
+				#pf {
 					transition: none;
 				}
 			}
@@ -530,80 +520,75 @@
 		<div id="app">
 			<div id="hdr">
 				<span class="logo">Ọwe Yorùbá</span>
-				<button id="stats-btn" onclick="openStats()">Stats ↗</button>
+				<button id="sbtn" onclick="openStats()">Stats ↗</button>
 			</div>
-			<div id="prog-track"><div id="prog-fill"></div></div>
-			<div id="sess-row">
-				<span id="pos-lbl"></span><span id="deck-lbl"></span>
-			</div>
-
-			<div id="card-wrap">
+			<div id="pt"><div id="pf"></div></div>
+			<div id="sr"><span id="plbl"></span><span id="dlbl"></span></div>
+			<div id="cw">
 				<div id="card">
-					<div class="c-meta" id="c-meta"></div>
-					<div class="yoruba" id="yoruba"></div>
+					<div class="cmeta" id="cmeta"></div>
+					<div class="yoruba" id="yor"></div>
 					<div class="divider"></div>
-					<div class="translation" id="transl"></div>
-					<div class="meaning" id="meaning"></div>
+					<div class="transl" id="trl"></div>
+					<div class="meaning" id="mng"></div>
 				</div>
 				<div id="empty">
-					<div class="e-icon" id="e-icon">🌙</div>
-					<div class="e-title" id="e-title">All done today</div>
-					<p class="e-msg" id="e-msg">
+					<div class="eico" id="eico">🌙</div>
+					<div class="etit" id="etit">Today's Done!</div>
+					<p class="emsg" id="emsg">
 						Great work. Come back tomorrow for new proverbs and reviews.
 					</p>
 				</div>
 			</div>
-
 			<div id="btns">
-				<button class="btn" id="b-prev" onclick="goPrev()">← Prev</button>
-				<button class="btn" id="b-hold" onclick="doHold()">⏸ Hold 3d</button>
-				<button class="btn" id="b-next" onclick="goNext()">Next →</button>
+				<button class="btn" id="bprev" onclick="goPrev()">← Prev</button>
+				<button class="btn" id="bhold" onclick="doHold()">⏸ Hold 3d</button>
+				<button class="btn" id="bnext" onclick="goNext()">Next →</button>
 			</div>
 			<div id="ftr">
-				<span class="stor-dot" id="sdot"></span>
-				<span id="ftr-txt"></span>
+				<span class="sdot none" id="sdot"></span><span id="ftxt"></span>
 			</div>
 		</div>
 
-		<div id="overlay" onclick="closeStats(event)">
-			<div id="panel">
-				<div class="p-handle"></div>
-				<div class="p-title">Progress</div>
-				<div class="stat">
-					<span class="stat-l">Total proverbs</span
-					><span class="stat-v" id="s-tot"></span>
+		<div id="ov" onclick="closeStats(event)">
+			<div id="pan">
+				<div class="ph"></div>
+				<div class="pt">Progress</div>
+				<div class="sr2">
+					<span class="sl">Total proverbs</span
+					><span class="sv" id="stot"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">Proverbs seen</span
-					><span class="stat-v" id="s-seen"></span>
+				<div class="sr2">
+					<span class="sl">Proverbs seen</span
+					><span class="sv" id="sseen"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">Today's deck</span
-					><span class="stat-v" id="s-today"></span>
+				<div class="sr2">
+					<span class="sl">Today's deck</span
+					><span class="sv" id="stoday"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">On hold</span
-					><span class="stat-v" id="s-held"></span>
+				<div class="sr2">
+					<span class="sl">On hold</span><span class="sv" id="sheld"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">Days studied</span
-					><span class="stat-v" id="s-days"></span>
+				<div class="sr2">
+					<span class="sl">Days studied</span
+					><span class="sv" id="sdays"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">Batches completed</span
-					><span class="stat-v" id="s-batch"></span>
+				<div class="sr2">
+					<span class="sl">Batches done</span
+					><span class="sv" id="sbatch"></span>
 				</div>
-				<div class="stat">
-					<span class="stat-l">Storage</span
-					><span class="stat-v" id="s-stor"></span>
+				<div class="sr2">
+					<span class="sl">Storage</span><span class="sv" id="sstor"></span>
 				</div>
-				<div class="p-acts">
-					<button class="p-btn sec" onclick="closeStats()">Close</button>
+				<div class="pacts">
+					<button class="pbtn sec" onclick="closeStats()">Close</button>
 					<button
-						class="p-btn danger"
-						onclick="if (confirm('Reset all progress?')) resetAll();"
+						class="pbtn danger"
+						onclick="
+							if (confirm('Reset all progress? Cannot be undone.')) resetAll();
+						"
 					>
-						Reset All
+						Reset
 					</button>
 				</div>
 			</div>
@@ -611,7 +596,6 @@
 		<div id="toast"></div>
 
 		<script>
-			/* ═══ DATA ═══ */
 			const P = [
 				{
 					y: "A di gàárì sílẹ̀ ewúrẹ́ ńyọjú; ẹrù ìran rẹ̀ ni?",
@@ -619,11 +603,7 @@
 				},
 				{
 					y: "A fi ọ́ jọba ò ńṣàwúre o fẹ́ jẹ Ọlọ́run ni?",
-					e: "You have been crowned a king, and yet you make good-luck charms; would you be crowned God? (Being crowned a king is about the best fortune a mortal could hope for.)",
-				},
-				{
-					y: "A fijó gba Awà; a fìjà gba Awà; bí a ò bá jó, bí a ò bá jà, bí a bá ti gba Awà, kò tán bí?",
-					e: "By dancing we take possession of Awà; through fighting we take possession of Awà; if we neither dance nor fight, but take possession of Awà anyway, is the result not the same? (Why make a huge production of a matter that is easily taken care of?)",
+					e: "You have been crowned a king, and yet you make good-luck charms; would you be crowned God? (Being crowned a king is about the best fortune a mortal could hope for.) A fijó gba Awà; a fìjà gba Awà; bí a ò bá jó, bí a ò bá jà, bí a bá ti gba Awà, kò tán bí? By dancing we take possession of Awà; through fighting we take possession of Awà; if we neither dance nor fight, but take possession of Awà anyway, is the result not the same? (Why make a huge production of a matter that is easily taken care of?)",
 				},
 				{
 					y: "A gbé gàárì ọmọ ewurẹ ńrojú; kì í ṣe ẹrù àgùntàn.",
@@ -1194,7 +1174,11 @@
 					e: "Cockroach and ant make ready for war and say they are off to capture chicken; we see their departure, but not their return. (Never forget your limitations.)",
 				},
 				{
-					y: "Aáyán fẹ́ jó; adìẹ ni ò jẹ́. Aáyán kì í yán ẹsẹ̀ erin; èèyàn kì í yán ẹsẹ̀ irò.",
+					y: "Aáyán fẹ́ jó; adìẹ ni ò jẹ́.",
+					e: "A cockroach does not trip an elephant; a human being does not trip a chimpanzee. (One should not take on adversaries one cannot match.)",
+				},
+				{
+					y: "Aáyán kì í yán ẹsẹ̀ erin; èèyàn kì í yán ẹsẹ̀ irò.",
 					e: "A cockroach does not trip an elephant; a human being does not trip a chimpanzee. (One should not take on adversaries one cannot match.)",
 				},
 				{
@@ -1342,7 +1326,11 @@
 					e: "It is the person who deceives himself that the gods above deceive: a bachelor who has no wife at home but implores the gods to grant him children. (Heaven helps those who help themselves.)",
 				},
 				{
-					y: "Ẹran kí la ò jẹ rí? Ọ̀pọ̀lọ́ báni lábàtà ó ba búrúbúrú.",
+					y: "Ẹran kí la ò jẹ rí?",
+					e: "What sort of meat is it, the likes of which one has never tasted? A toad comes upon one at the swamp and cowers in fright. (A person for whom one has no use wastes his or her time if he or she goes to great lengths to hide from one.)",
+				},
+				{
+					y: "Ọ̀pọ̀lọ́ báni lábàtà ó ba búrúbúrú.",
 					e: "What sort of meat is it, the likes of which one has never tasted? A toad comes upon one at the swamp and cowers in fright. (A person for whom one has no use wastes his or her time if he or she goes to great lengths to hide from one.)",
 				},
 				{
@@ -1506,8 +1494,8 @@
 					e: "Lightning is no good for roasting yams. (Many instances of boasting lack the substance to back them.)",
 				},
 				{
-					y: "“M̀bá wà lỌ́yọ̀ọ́ mà ti so ẹṣin”; àgùntàn-an rẹ̀ á níye nílẹ̀yí. “Were I at Ọ̀yọ́ I would own a horse by now”: he should have",
-					e: "numerous sheep to his name in this town. (What a person accomplished in his/her present circumstances is a good indication of what the person has the potential to do in more favorable circumstances.)",
+					y: "“M̀bá wà lỌ́yọ̀ọ́ mà ti so ẹṣin”; àgùntàn-an rẹ̀ á níye nílẹ̀yí.",
+					e: "“Were I at Ọ̀yọ́ I would own a horse by now”: he should have numerous sheep to his name in this town. (What a person accomplished in his/her present circumstances is a good indication of what the person has the potential to do in more favorable circumstances.)",
 				},
 				{
 					y: "Mélòó lÈjìgbò tí ọ̀kan ẹ̀ ńjẹ́ Ayé-gbogbo?",
@@ -1542,7 +1530,11 @@
 					e: ". . and “Mo mỌ̀bàrà . . .” “Mo mọ̀-ọ́ tán” lOrò-ó fi ńgbé ọkùnrin. “I know it all” is the reason for Orò's carrying a man away. (Knowing it all leads to disaster.) [69]",
 				},
 				{
-					y: 'and “Mo mỌ̀bàrà...” “Mo mỌ̀bàrà mo mỌ̀fún” ti kì í jẹ́ kí àwòko kọ́ ọ̀pẹ́ẹ̀rẹ́ nÍfá. “I am versed in Ọ"bàrà and versed in Ọ̀fún,” the boast that discourages àwòko from teaching ọ̀pẹ́ẹ̀rẹ́ Ifá verses.',
+					y: "and “Mo mỌ̀bàrà...” “Mo mỌ̀bàrà mo mỌ̀fún” ti kì í jẹ́ kí àwòko kọ́ ọ̀pẹ́ẹ̀rẹ́ nÍfá.",
+					e: "(Disdain for advise or instruction leaves a person in ignorance.)",
+				},
+				{
+					y: '“I am versed in Ọ"bàrà and versed in Ọ̀fún,” the boast that discourages àwòko from teaching ọ̀pẹ́ẹ̀rẹ́ Ifá verses.',
 					e: "(Disdain for advise or instruction leaves a person in ignorance.)",
 				},
 				{
@@ -1854,7 +1846,11 @@
 					e: "kan ara. The filthy person takes advantage of her husband's death for blame; she says since her husband died she has not violated her person with water. (Shiftless people will latch on any excuse to shirk duties.)",
 				},
 				{
-					y: "Ọ̀gà-ǹ-gà lọmọ-ọ̀ mi ńjẹ́, ẹ má pe ọmọ-ọ̀ mi ní Ògò-ǹ-gò mọ́! Èwo lorúkọ rere níbẹ̀?",
+					y: "Ọ̀gà-ǹ-gà lọmọ-ọ̀ mi ńjẹ́, ẹ má pe ọmọ-ọ̀ mi ní Ògò-ǹ-gò mọ́!",
+					e: "My child's name is Ọ̀gàǹgà; don't you call my child Ògòǹgò any more! Which of the two is a good name. (A choice between two bad things is no choice at all.)",
+				},
+				{
+					y: "Èwo lorúkọ rere níbẹ̀?",
 					e: "My child's name is Ọ̀gàǹgà; don't you call my child Ògòǹgò any more! Which of the two is a good name. (A choice between two bad things is no choice at all.)",
 				},
 				{
@@ -2242,10 +2238,6 @@
 					e: "One does not opt to work on the farm and also opt to go argue one's case and avoid neglecting one or the other. (One cannot do two mind-absorbing tasks at once.)",
 				},
 				{
-					y: "jẹ ọ̀kan. A kì í mú ọmọ oǹdọ́pọ̀ dè.",
-					e: "One does not chain the child of a person who offers too low a price for one's wares. (It is not a crime to make an offer that might be unacceptable.)",
-				},
-				{
 					y: "A kì í mú ọmọ òṣì lọ sí Ìlọ́rọ̀.",
 					e: "One does not take a child destined for poverty to Ìlọ́rọ̀. (A person cannot transcend his/her destiny.) [4]",
 				},
@@ -2254,8 +2246,8 @@
 					e: "One does not devote oneself to the home and devote oneself to the farm and not wind up neglecting one of them. (One cannot go in two opposite directions at once.)",
 				},
 				{
-					y: "má jẹ ọ̀kan. A kì í ní ẹgbàá nílé wá ẹgbàá ròde.",
-					e: "One does not have a thousand cowries (or six pence) at home and go chasing abroad for a thousand cowries. (Only the promise of a greater fortune should tempt one to neglect what one already has.)",
+					y: "má jẹ ọ̀kan.",
+					e: "A kì í ní ẹgbàá nílé wá ẹgbàá ròde. One does not have a thousand cowries (or six pence) at home and go chasing abroad for a thousand cowries. (Only the promise of a greater fortune should tempt one to neglect what one already has.)",
 				},
 				{
 					y: "A kì í pa asínwín ilé, nítorí ọjọ́ tí tòde yó bàá wá sílé.",
@@ -2338,8 +2330,8 @@
 					e: "One does not engage in two trades without having one consumed by goats. (One cannot effectively manage two enterprises at once.)",
 				},
 				{
-					y: "móko kọ́kan má yẹ̀. A kì í ti ojú ogun wẹ́fọ́n.",
-					e: "One does not wait until the heat of the battle to start looking for palm-leaf midrib. (Always make your preparations well ahead of the event.) [6]",
+					y: "móko kọ́kan má yẹ̀.",
+					e: "A kì í ti ojú ogun wẹ́fọ́n. One does not wait until the heat of the battle to start looking for palm-leaf midrib. (Always make your preparations well ahead of the event.) [6]",
 				},
 				{
 					y: "A kì í ti ojú on-íka-mẹ́sàn-án kà á.",
@@ -2494,8 +2486,8 @@
 					e: "The chicken sees the snuff seller and enfolds its wings. (When one sees potential danger approaching, one should take precautions.) [19]",
 				},
 				{
-					y: "Adìẹ-odò ò ṣéé bọ ìpọ̀nrí. Water fowl is no good as a sacrifice to ìpọ̀nrí.",
-					e: "(One should use only tools proper to the task in hand.) [20]",
+					y: "Adìẹ-odò ò ṣéé bọ ìpọ̀nrí.",
+					e: "Water fowl is no good as a sacrifice to ìpọ̀nrí. (One should use only tools proper to the task in hand.) [20]",
 				},
 				{
 					y: "Àdó gba ara ẹ̀ tẹ́lẹ̀, ká tó fi oògùn sí?",
@@ -2554,7 +2546,11 @@
 					e: "It is completely and securely that a mother (bearing her child on her back) supports the child with a strip of cloth. (One must be thorough in discharging one's responsibility.) [24]",
 				},
 				{
-					y: "A-gbé-ọ̀ọ̀dẹ̀ bí òfé, a-mọ-ara-í-ré bí oódẹ;a dẹ́bọ fún òfé, òfé ò rú, agánrán gbẹ́bọ, ó rúbọ; àsẹ̀hìnwá àsẹ̀hìnbọ̀ òfé di ará Ọ̀yọ́, agánrán di ará oko; wọ́n rò pé òfé ò gbọ́n. Òfé, dweller-in-the-corridor, forward as oódẹ́ a sacrifice was",
+					y: "A-gbé-ọ̀ọ̀dẹ̀ bí òfé, a-mọ-ara-í-ré bí oódẹ;a dẹ́bọ fún òfé, òfé ò rú, agánrán gbẹ́bọ, ó rúbọ; àsẹ̀hìnwá àsẹ̀hìnbọ̀ òfé di ará Ọ̀yọ́, agánrán di ará oko; wọ́n rò pé òfé ò gbọ́n.",
+					e: "prescribed for òfé, but he did not offer it; agánrán went ahead and offered the sacrifice; in the end òfé became a",
+				},
+				{
+					y: "Òfé, dweller-in-the-corridor, forward as oódẹ́ a sacrifice was",
 					e: "prescribed for òfé, but he did not offer it; agánrán went ahead and offered the sacrifice; in the end òfé became a",
 				},
 				{
@@ -2670,7 +2666,7 @@
 					e: "Tortoise says that since the day it learned the trick of saying yes its neck has ceased to shrink. (One who says yes to every request avoids a great many arguments.) [34] See Ẹlẹ́dẹ̀ẹ́ ní ọjọ́ tí òún ti jágbọ́nọn hùn . . ., and Ẹrùu òo kì í",
 				},
 				{
-					y: "wọni lọ́rùn. Àjàpá ńyan lóko, aláìlóye-é ní ó jọ pẹ́pẹ́yẹ.",
+					y: "Àjàpá ńyan lóko, aláìlóye-é ní ó jọ pẹ́pẹ́yẹ.",
 					e: "The tortoise struts on the farm, the senseless person says it resembles a duck. (It is indeed a fool that cannot discern the obvious.)",
 				},
 				{
@@ -3430,7 +3426,11 @@
 					e: "The pig says since the day it learned to reply to every statement with a grunt it has not got into any trouble. (A person who says nothing seldom gets in trouble.) This is a variant of Àjàpá ní ọjọ́ tí òún ti jágbọ́nọn òo . . . and",
 				},
 				{
-					y: "Ẹrùu òo kì í wọni lọ́rùn. Ẹlẹ́jọ́ ṣa èyí tó wù ú wí.",
+					y: "Ẹrùu òo kì í wọni lọ́rùn.",
+					e: "The person with complaints selects the most pressing ones to press. (One should concentrate on one's most pressing problems.)",
+				},
+				{
+					y: "Ẹlẹ́jọ́ ṣa èyí tó wù ú wí.",
 					e: "The person with complaints selects the most pressing ones to press. (One should concentrate on one's most pressing problems.)",
 				},
 				{
@@ -3734,8 +3734,8 @@
 					e: "Wherever the rain catches up with the day, there it drenches it. (One should do what one has to do as the opportunities present themselves.)",
 				},
 				{
-					y: "Ibi tí oníyọ̀nmọ̀ntìí ṣubú sí, ibẹ̀ ló ti tà á tán. Wherever the yọ̀nmọ̀ntì (food made from benniseed) seller",
-					e: "falls, there she has sold all her wares. (It makes no sense to dwell on unrecoverable disasters.) [71]",
+					y: "Ibi tí oníyọ̀nmọ̀ntìí ṣubú sí, ibẹ̀ ló ti tà á tán.",
+					e: "Wherever the yọ̀nmọ̀ntì (food made from benniseed) seller falls, there she has sold all her wares. (It makes no sense to dwell on unrecoverable disasters.) [71]",
 				},
 				{
 					y: "Ibi tí oyín gbé ńhó, tí àdó ńhó, ìfun ò dákẹ́ lásán.",
@@ -3942,7 +3942,11 @@
 					e: "Very loud is the way one consults Ifá for a deaf person. (One should match one's actions to the circumstances; or one should err on the side of repetitiousness when one cautions an obstinate person.)",
 				},
 				{
-					y: "Ó ní èyí tí òún lọ òun òì bọ̀. “Kubẹrẹ, let us go to the bush where small snails are",
+					y: "Ó ní èyí tí òún lọ òun òì bọ̀.",
+					e: "picked.” He said the last such trip he went on, he has not returned from it. (When one has not recovered from the consequences of a venture, one is not ready to embark on another one.)",
+				},
+				{
+					y: "“Kubẹrẹ, let us go to the bush where small snails are",
 					e: "picked.” He said the last such trip he went on, he has not returned from it. (When one has not recovered from the consequences of a venture, one is not ready to embark on another one.)",
 				},
 				{
@@ -4694,7 +4698,11 @@
 					e: "Ṣango does not fight and destroy the enclosure for dyeing. (Some people are beyond the reach of some nemesis.)",
 				},
 				{
-					y: "Ṣàngó ní òun ní ńkó ọkùnrin suuru bá jà; Èṣù ní bí-i tòun? Ṣàngó ní kí tÈṣù kúrò.",
+					y: "Ṣàngó ní òun ní ńkó ọkùnrin suuru bá jà; Èṣù ní bí-i tòun?",
+					e: "Ṣàngó says he gathers people around him to fight together; Èṣù asks if Ṣàngó includes people like him, and Ṣàngó says Èṣù is the exception. (No one wants to engage in any venture with an unpredictable trouble maker.)",
+				},
+				{
+					y: "Ṣàngó ní kí tÈṣù kúrò.",
 					e: "Ṣàngó says he gathers people around him to fight together; Èṣù asks if Ṣàngó includes people like him, and Ṣàngó says Èṣù is the exception. (No one wants to engage in any venture with an unpredictable trouble maker.)",
 				},
 				{
@@ -4831,8 +4839,8 @@
 					e: "nílé. You are told that a job is your responsibility and you say you are on your way to the farm; you may be on your way to the farm, but the job will be there on your return. (One may devise stratagems to defer carrying out one's duties, but they are unlikely to make others carry them out.)",
 				},
 				{
-					y: "À ńṣa kéḳ ẹ́, aájò ẹwà ni; à mb́ àbàjà, aájò ẹwà ni. Marking one's face with kẹ́kẹ́ is a quest for beauty; marking",
-					e: "one's face with àbàjà is a quest for beauty. [4] (The pains one takes to adorn oneself are for a good end.) A sìnkú tán, alugba ò lọ; ó fẹ́ ṣúpó ni? The funeral is over, but the calabash beater does not take his leave; does he want to inherit a wife?",
+					y: "À ńṣa kéḳ ẹ́, aájò ẹwà ni; à mb́ àbàjà, aájò ẹwà ni.",
+					e: "Marking one's face with kẹ́kẹ́ is a quest for beauty; marking one's face with àbàjà is a quest for beauty. [4] (The pains one takes to adorn oneself are for a good end.) A sìnkú tán, alugba ò lọ; ó fẹ́ ṣúpó ni? The funeral is over, but the calabash beater does not take his leave; does he want to inherit a wife?",
 				},
 				{
 					y: "Abẹ ní ḿbẹ orí; oníṣẹ́ àtẹ́lẹsẹ̀ ní ḿbẹ ọ̀nà; bèbè ìdí ní ḿbẹ kíjìpá; bí a dáwọ́-ọ bíbẹni, a tán nínú ẹni.",
@@ -6075,8 +6083,8 @@
 					e: "Ikekere (type of fish) is treating a deadly thing as something to laugh about. (One should not take serious or deadly matters lightly.)",
 				},
 				{
-					y: "Ìkóeruku èèwọ̀ Ifẹ̀; ajá kì í gbó níbòji ẹkùn. Carrying dust is taboo in Ifẹ́ no dog dares bark in the shadow",
-					e: "of the leopard. (One should not engage in forbidden or dangerous acts.)",
+					y: "Ìkóeruku èèwọ̀ Ifẹ̀; ajá kì í gbó níbòji ẹkùn.",
+					e: "Carrying dust is taboo in Ifẹ́ no dog dares bark in the shadow of the leopard. (One should not engage in forbidden or dangerous acts.)",
 				},
 				{
 					y: "Ìkòkò ńseṣu ẹnìkan ò gbọ́; iṣú dénú odó ariwó ta.",
@@ -6087,8 +6095,8 @@
 					e: "The newborn child who thrusts his/her hand into ashes will find out for himself/herself if it is hot. (Experience is the best teacher that one should avoid dangerous ventures.)",
 				},
 				{
-					y: "Ikú ńdẹ Dẹ̀dẹ̀, Dẹ̀dẹ̀ ńdẹ ikú. Death stalks Dẹdẹ, and Dẹdẹ stalks death.",
-					e: "(Said of a person whom people are after, but who does everything to make himself/herself even more vulnerable.) [49]",
+					y: "Ikú ńdẹ Dẹ̀dẹ̀, Dẹ̀dẹ̀ ńdẹ ikú.",
+					e: "Death stalks Dẹdẹ, and Dẹdẹ stalks death. (Said of a person whom people are after, but who does everything to make himself/herself even more vulnerable.) [49]",
 				},
 				{
 					y: "Ikún ńjọ̀gẹ̀dẹ̀ ikún ńrèdí; ikún ò mọ̀ pé ohun tó dùn ní ńpani.",
@@ -6403,8 +6411,8 @@
 					e: "Mábàjẹ́ will never think of giving his covering cloth to a shiftless person to use. (Whoever values his or her property will not entrust it to worthless people.) [62]",
 				},
 				{
-					y: "Méjì-i gbẹ̀du ò ṣé-é so kọ́. Two gbẹ̀du drums are too much to hang on one's shoulders.",
-					e: "(Some propositions are simply too much for anyone to tackle.)",
+					y: "Méjì-i gbẹ̀du ò ṣé-é so kọ́.",
+					e: "Two gbẹ̀du drums are too much to hang on one's shoulders. (Some propositions are simply too much for anyone to tackle.)",
 				},
 				{
 					y: "Méèwáyéẹjọ́",
@@ -6827,7 +6835,11 @@
 					e: "Only those who struggle with one know one's strategies. (Only through close association does one know other people.)",
 				},
 				{
-					y: "Ọ̀bàrà gba kùm̀mọ̀; ó dÍfá fún a-láwìí-ì-gbọ́. Ọ̀bàrà receive a cudgel blow; it consulted the Ifá oracle for a",
+					y: "Ọ̀bàrà gba kùm̀mọ̀; ó dÍfá fún a-láwìí-ì-gbọ́.",
+					e: "disobedient child. (The obstinate person is asking for cudgel blows.) [76]",
+				},
+				{
+					y: "Ọ̀bàrà receive a cudgel blow; it consulted the Ifá oracle for a",
 					e: "disobedient child. (The obstinate person is asking for cudgel blows.) [76]",
 				},
 				{
@@ -7199,8 +7211,8 @@
 					e: "“Shoot at it” does not help one find arrows. (People are ever eager to goad one to action, but never to help one carry out the task.)",
 				},
 				{
-					y: "Ta ní rán Abẹ́lù wọ ọkọ̀, tó ní ọkọ̀ọ́ ri òun? Who sent Abẹ́lu into a boat, as a result of which action he",
-					e: "says he was drowned in the boat? (People who get into trouble by their own actions should complain to no one.)",
+					y: "Ta ní rán Abẹ́lù wọ ọkọ̀, tó ní ọkọ̀ọ́ ri òun?",
+					e: "Who sent Abẹ́lu into a boat, as a result of which action he says he was drowned in the boat? (People who get into trouble by their own actions should complain to no one.)",
 				},
 				{
 					y: "“Tàná là ńjà lé lórí”, ló pa Baálẹ̀ẹ Kòmọ̀kan.",
@@ -7211,8 +7223,8 @@
 					e: "An unbecoming thing, as unpleasant to wear as the garment of disgrace. (Disgrace is not a pleasant thing to live with.)",
 				},
 				{
-					y: "Tìjà tìjà ní ńṣe ará Ọ̀pọ́ndá. Incessant proneness to fighting is the affliction of Ọ̀pọ́ndá",
-					e: "people. (Said of people who are always out for a fight.)",
+					y: "Tìjà tìjà ní ńṣe ará Ọ̀pọ́ndá.",
+					e: "Incessant proneness to fighting is the affliction of Ọ̀pọ́ndá people. (Said of people who are always out for a fight.)",
 				},
 				{
 					y: "Tọ̀sán tọ̀sán ní ńpọ́n ìtalẹ̀ lójú; bílẹ̀-ẹ́ bá ṣú yó di olóńjẹ.",
@@ -7371,11 +7383,11 @@
 					e: "It is completely that smoke fills the forest. (Whatever is worth doing is worth doing diligently and thoroughly.)",
 				},
 				{
-					y: "ọ̀nà. Àgbàká lẹsẹ̀ ńgba ọ̀na.",
+					y: "Àgbàká lẹsẹ̀ ńgba ọ̀na.",
 					e: "It is completely that the feet take over a path. (Indulge not in half measures.)",
 				},
 				{
-					y: "ọ̀fun. Àgbaǹgbá ṣe bẹ́ẹ̀, ó làwo lórí san-san.",
+					y: "Àgbaǹgbá ṣe bẹ́ẹ̀, ó làwo lórí san-san.",
 					e: "Despite all difficulties, the animal àgbaǹgbá sprouts prominent horns on its head. (Perseverance overcomes all difficulties.)",
 				},
 				{
@@ -8611,7 +8623,11 @@
 					e: "Other people's eyes will not look after matters for one. (Other people will not take care of one's affairs for one.)",
 				},
 				{
-					y: "Ojú olójú ò jọ ojú ẹni; a-ṣọ́ràn-deni ò wọ́pọ̀. Other people's eyes are nothing like one's owń minders of",
+					y: "Ojú olójú ò jọ ojú ẹni; a-ṣọ́ràn-deni ò wọ́pọ̀.",
+					e: "other people's business are few. (No one can look after one's affair as one would oneself.)",
+				},
+				{
+					y: "Other people's eyes are nothing like one's owń minders of",
 					e: "other people's business are few. (No one can look after one's affair as one would oneself.)",
 				},
 				{
@@ -9131,7 +9147,11 @@
 					e: "Only by taking a cold shower can one shake off the chill of the harmattan. (The solution to a problem might require some initial unpleasantness.)",
 				},
 				{
-					y: "Kóun tó kọ igba láàárọ̀, kóun tó họ ilẹ̀ kùrẹ̀-kùrè ̣ lábùsùndájí. Ìgbà wo lòun ó ràáàyè fọṣọ?",
+					y: "Kóun tó kọ igba láàárọ̀, kóun tó họ ilẹ̀ kùrẹ̀-kùrè ̣ lábùsùndájí.",
+					e: "People asked the partridge, “Why is your clothing so dirty?” He responded, “Why would my clothing not be dirty? Given the time it takes me to make a hundred heaps in the morning, and the time I need to scratch the ground at dawn, what time is left for me to wash my clothes?” (The shiftless can always find excuses to explain their predicament.)",
+				},
+				{
+					y: "Ìgbà wo lòun ó ràáàyè fọṣọ?",
 					e: "People asked the partridge, “Why is your clothing so dirty?” He responded, “Why would my clothing not be dirty? Given the time it takes me to make a hundred heaps in the morning, and the time I need to scratch the ground at dawn, what time is left for me to wash my clothes?” (The shiftless can always find excuses to explain their predicament.)",
 				},
 				{
@@ -9271,7 +9291,11 @@
 					e: "It is a dog in whose speed one has faith that one sics at a hare. (One entrusts important tasks only to those one can trust.) This is a variant of Ajá to lè sáré . . .",
 				},
 				{
-					y: "Àjàlá, ta ní nà ọ́? Ìwọ náà kọ́ un?",
+					y: "Àjàlá, ta ní nà ọ́?",
+					e: "Ajala, who whipped you? It is none other than you, isn't it? (An evil does is often also a dissembler.) Àjànàkú kúro ni “A rí ǹkan fìrí”; bí a bá rérin ká wí. The elephant is more than something of which one says, “I caught a fleeting glimpse of something”; if one saw an elephant, one should say so. (One should not hedge when one discusses the obvious.)",
+				},
+				{
+					y: "Ìwọ náà kọ́ un?",
 					e: "Ajala, who whipped you? It is none other than you, isn't it? (An evil does is often also a dissembler.) Àjànàkú kúro ni “A rí ǹkan fìrí”; bí a bá rérin ká wí. The elephant is more than something of which one says, “I caught a fleeting glimpse of something”; if one saw an elephant, one should say so. (One should not hedge when one discusses the obvious.)",
 				},
 				{
@@ -9515,7 +9539,11 @@
 					e: "The ẹgẹ́ trap never misses; whatever passes beneath it it strikes dead. (A certain person, or thing, can be relied upon to do what is expected of him, her, or it.) [14]",
 				},
 				{
-					y: "Ẹgbẹ̀tàlá: bí a ò bá là á, kì í yéni. Ẹgbẹ̀tàlá: if one does not explain it, no one understands what",
+					y: "Ẹgbẹ̀tàlá: bí a ò bá là á, kì í yéni.",
+					e: "it means. (Ambiguous statements result in confusion.) [15]",
+				},
+				{
+					y: "Ẹgbẹ̀tàlá: if one does not explain it, no one understands what",
 					e: "it means. (Ambiguous statements result in confusion.) [15]",
 				},
 				{
@@ -10271,8 +10299,8 @@
 					e: "Money is what calls for spending money. (The availability of money creates the need to spend it.)",
 				},
 				{
-					y: "Ọ̀gá Ìwátà, eṣú ò mọ olóòótọ́; eṣú dé, eṣú jẹ oko olóore. Big shot of Ìwátà towń the locusts do not know who is",
-					e: "honest; the locusts arrive and the locusts eat up the good person's farm. (Vandals care not which property belongs to good people and which to bad people.) [14]",
+					y: "Ọ̀gá Ìwátà, eṣú ò mọ olóòótọ́; eṣú dé, eṣú jẹ oko olóore.",
+					e: "Big shot of Ìwátà towń the locusts do not know who is honest; the locusts arrive and the locusts eat up the good person's farm. (Vandals care not which property belongs to good people and which to bad people.) [14]",
 				},
 				{
 					y: "Ọ̀mùtí kì í ṣàpà; owó ẹ̀ ló ńná.",
@@ -10340,20 +10368,19 @@
 				},
 			];
 
-			/* ═══ CONSTANTS ═══ */
 			const BATCH = 20,
 				REVIEW = 2,
 				HOLD = 3,
 				KEY = "owe_yor_v3";
 
-			/* ═══ ASYNC STORAGE (window.storage → localStorage) ═══ */
+			/* ── Storage: window.storage (Claude) → localStorage fallback ── */
 			let storType = "none";
 			const Stor = {
 				async get(k) {
-					if (window.storage) {
+					if (typeof window !== "undefined" && window.storage) {
 						try {
 							const r = await window.storage.get(k);
-							if (r) {
+							if (r && r.value != null) {
 								storType = "cloud";
 								return r.value;
 							}
@@ -10361,7 +10388,7 @@
 					}
 					try {
 						const v = localStorage.getItem(k);
-						if (v) {
+						if (v != null) {
 							storType = "local";
 							return v;
 						}
@@ -10370,7 +10397,7 @@
 				},
 				async set(k, v) {
 					let ok = false;
-					if (window.storage) {
+					if (typeof window !== "undefined" && window.storage) {
 						try {
 							await window.storage.set(k, v);
 							storType = "cloud";
@@ -10388,7 +10415,7 @@
 				},
 			};
 
-			/* ═══ UTILS ═══ */
+			/* ── Utils ── */
 			const today = () => new Date().toISOString().split("T")[0];
 			const addDays = (d, n) => {
 				const t = new Date(d);
@@ -10397,172 +10424,158 @@
 			};
 			const daysBetween = (a, b) =>
 				Math.floor((new Date(b) - new Date(a)) / 86400000);
+			const esc = (s) =>
+				s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 			function parseEng(t) {
-				t = t.trim();
+				t = (t || "").trim();
 				const m = t.match(/^([\s\S]+?)\s*(\([^()]+\)\.?\s*)$/);
 				return m ? { tr: m[1].trim(), me: m[2].trim() } : { tr: t, me: "" };
 			}
-			// Format multi-sentence Yoruba with line breaks
-			function formatYoruba(y) {
-				const sents = y.split(/(?<=[.?!])\s+/);
-				if (sents.length <= 1)
-					return `<span class="yoruba-sent">${esc(y)}</span>`;
-				return sents
-					.map((s) => `<span class="yoruba-sent">${esc(s.trim())}</span>`)
-					.join("");
-			}
-			function esc(s) {
-				return s
-					.replace(/&/g, "&amp;")
-					.replace(/</g, "&lt;")
-					.replace(/>/g, "&gt;");
-			}
 
-			/* ═══ STATE ═══ */
-			function defaultState() {
-				return { nextIdx: 0, batches: [], holds: {}, days: 0, sess: null };
-			}
-			function buildSession(st) {
+			/* ── State ── */
+			let ST = { nextIdx: 0, batches: [], holds: {}, days: 0, sess: null };
+
+			function buildSess(st) {
 				const d = today();
 				if (st.sess && st.sess.date === d) return st;
 				st.days = (st.days || 0) + 1;
-				// Release held cards due today
 				const released = [];
-				for (const [k, ret] of Object.entries(st.holds)) {
+				for (const [k, ret] of Object.entries(st.holds || {})) {
 					if (ret <= d) {
 						released.push(+k);
 						delete st.holds[k];
 					}
 				}
-				const stillHeld = new Set(Object.keys(st.holds).map(Number));
+				const held = new Set(Object.keys(st.holds || {}).map(Number));
 				const deck = [];
-				// Review batches
-				for (const b of st.batches) {
+				for (const b of st.batches || []) {
 					const ago = daysBetween(b.d, d);
-					if (ago >= 1 && ago <= REVIEW) {
+					if (ago >= 1 && ago <= REVIEW)
 						for (let i = b.s; i < b.e; i++)
-							if (!stillHeld.has(i) && i < P.length) deck.push({ i, t: "rev" });
-					}
+							if (!held.has(i) && i < P.length) deck.push({ i, t: "rev" });
 				}
-				// Released holds
 				for (const i of released) if (i < P.length) deck.push({ i, t: "ret" });
-				// New batch
-				const s = st.nextIdx,
+				const s = st.nextIdx || 0,
 					e = Math.min(s + BATCH, P.length);
 				if (s < P.length) {
-					st.batches.push({ s, e, d });
+					(st.batches = st.batches || []).push({ s, e, d });
 					st.nextIdx = e;
 					for (let i = s; i < e; i++)
-						if (!stillHeld.has(i)) deck.push({ i, t: "new" });
+						if (!held.has(i)) deck.push({ i, t: "new" });
 				}
-				// Prune old batches
-				st.batches = st.batches.filter((b) => daysBetween(b.d, d) <= 60);
+				st.batches = (st.batches || []).filter(
+					(b) => daysBetween(b.d, d) <= 60,
+				);
 				st.sess = { date: d, deck, pos: 0 };
 				return st;
 			}
 
-			let ST = defaultState();
-
-			/* ═══ PERSIST ═══ */
 			async function save() {
 				await Stor.set(KEY, JSON.stringify(ST));
-				updateStorDot();
+				const dot = document.getElementById("sdot");
+				dot.className =
+					"sdot " +
+					(storType === "cloud"
+						? "cloud"
+						: storType === "local"
+							? "local"
+							: "none");
+				dot.title =
+					storType === "cloud"
+						? "Saved to cloud (Claude)"
+						: storType === "local"
+							? "Saved to device"
+							: "Could not save";
 			}
-			async function loadAndInit() {
+
+			async function init() {
 				const raw = await Stor.get(KEY);
 				if (raw) {
 					try {
 						ST = JSON.parse(raw);
-					} catch (e) {
-						ST = defaultState();
-					}
+					} catch (e) {}
 				}
-				ST = buildSession(ST);
+				ST = buildSess(ST);
 				await save();
 				render();
 			}
-			function updateStorDot() {
-				const dot = document.getElementById("sdot");
-				if (storType === "cloud") {
-					dot.className = "stor-dot";
-					dot.title = "Saved to cloud";
-				} else if (storType === "local") {
-					dot.className = "stor-dot warn";
-					dot.title = "Saved locally";
-				} else {
-					dot.className = "stor-dot err";
-					dot.title = "Could not save";
-				}
-			}
 
-			/* ═══ RENDER ═══ */
+			/* ── Render ── */
 			function render() {
 				const { sess } = ST;
 				if (!sess || sess.deck.length === 0) {
-					showEmpty("done");
+					showEmpty("allDone");
 					return;
 				}
 				const { deck, pos } = sess;
 				if (pos >= deck.length) {
-					showEmpty("session");
+					showEmpty("sessEnd");
 					return;
 				}
 				hideEmpty();
-				const entry = deck[pos];
-				const p = P[entry.i];
+				const ent = deck[pos],
+					p = P[ent.i];
 				const { tr, me } = parseEng(p.e);
-				// Progress
-				const pct = deck.length > 1 ? (pos / (deck.length - 1)) * 100 : 100;
-				document.getElementById("prog-fill").style.width = pct + "%";
+
+				// Progress bar
+				document.getElementById("pf").style.width =
+					(deck.length > 1 ? (pos / (deck.length - 1)) * 100 : 100) + "%";
+
 				// Session row
-				document.getElementById("pos-lbl").textContent =
+				document.getElementById("plbl").textContent =
 					`Card ${pos + 1} of ${deck.length}`;
 				const nw = deck.filter((c) => c.t === "new").length,
 					rv = deck.filter((c) => c.t === "rev").length;
 				const parts = [];
 				if (nw) parts.push(nw + " new");
 				if (rv) parts.push(rv + " review");
-				document.getElementById("deck-lbl").textContent = parts.join(" · ");
+				document.getElementById("dlbl").textContent = parts.join(" · ");
+
 				// Card meta
 				const badge =
-					entry.t === "rev"
-						? '<span class="badge b-rev">Review</span>'
-						: entry.t === "ret"
-							? '<span class="badge b-ret">Returned</span>'
-							: '<span class="badge b-new">New</span>';
-				document.getElementById("c-meta").innerHTML = `#${entry.i + 1}${badge}`;
-				// Card content
-				document.getElementById("yoruba").innerHTML = formatYoruba(p.y);
-				document.getElementById("transl").textContent = tr;
-				document.getElementById("meaning").textContent = me;
+					ent.t === "rev"
+						? '<span class="badge brev">Review</span>'
+						: ent.t === "ret"
+							? '<span class="badge bret">Returned</span>'
+							: '<span class="badge bnew">New</span>';
+				document.getElementById("cmeta").innerHTML =
+					`#${ent.i + 1} of ${P.length}${badge}`;
+
+				// Content
+				document.getElementById("yor").textContent = p.y;
+				document.getElementById("trl").textContent = tr;
+				document.getElementById("mng").textContent = me;
+
 				// Buttons
-				document.getElementById("b-prev").disabled = pos === 0;
-				document.getElementById("b-hold").disabled = false;
-				document.getElementById("b-next").textContent =
+				document.getElementById("bprev").disabled = pos === 0;
+				document.getElementById("bhold").disabled = false;
+				document.getElementById("bnext").textContent =
 					pos === deck.length - 1 ? "Finish ✓" : "Next →";
-				document.getElementById("b-next").disabled = false;
+				document.getElementById("bnext").disabled = false;
+
 				// Footer
-				document.getElementById("ftr-txt").textContent =
-					`${ST.nextIdx} of ${P.length} seen`;
+				document.getElementById("ftxt").textContent =
+					`${ST.nextIdx} of ${P.length} proverbs seen`;
 			}
+
 			function showEmpty(reason) {
 				document.getElementById("card").style.display = "none";
 				document.getElementById("btns").style.display = "none";
 				const el = document.getElementById("empty");
 				el.style.display = "flex";
-				if (reason === "done" || ST.nextIdx >= P.length) {
-					document.getElementById("e-icon").textContent = "🏆";
-					document.getElementById("e-title").textContent =
-						"Collection Complete!";
-					document.getElementById("e-msg").innerHTML =
-						`You've studied all ${P.length} Yoruba proverbs.<br><br><button class="e-btn" onclick="resetAll()">Start Over</button>`;
+				if (reason === "allDone" || ST.nextIdx >= P.length) {
+					document.getElementById("eico").textContent = "🏆";
+					document.getElementById("etit").textContent = "Collection Complete!";
+					document.getElementById("emsg").innerHTML =
+						`All ${P.length} Yoruba proverbs studied.<br><br><button class="ebtn" onclick="resetAll()">Start Over</button>`;
 				} else {
-					document.getElementById("e-icon").textContent = "🌙";
-					document.getElementById("e-title").textContent = "Today's Done!";
-					document.getElementById("e-msg").textContent =
-						"Excellent. Come back tomorrow for new proverbs and reviews.";
+					document.getElementById("eico").textContent = "🌙";
+					document.getElementById("etit").textContent = "Today's Done!";
+					document.getElementById("emsg").textContent =
+						"Excellent work. Come back tomorrow for new proverbs and reviews.";
 				}
-				document.getElementById("ftr-txt").textContent =
+				document.getElementById("ftxt").textContent =
 					`${ST.nextIdx} of ${P.length} seen`;
 			}
 			function hideEmpty() {
@@ -10571,7 +10584,7 @@
 				document.getElementById("empty").style.display = "none";
 			}
 
-			/* ═══ NAV ═══ */
+			/* ── Navigation ── */
 			function goPrev() {
 				if (ST.sess.pos > 0) {
 					ST.sess.pos--;
@@ -10581,28 +10594,27 @@
 				}
 			}
 			function goNext() {
-				const { sess } = ST;
-				if (sess.pos < sess.deck.length - 1) {
-					sess.pos++;
+				const s = ST.sess;
+				if (s.pos < s.deck.length - 1) {
+					s.pos++;
 					save();
 					anim("R");
 					render();
-				} else if (sess.pos === sess.deck.length - 1) {
-					sess.pos++;
+				} else if (s.pos === s.deck.length - 1) {
+					s.pos++;
 					save();
 					render();
 				}
 			}
 			function doHold() {
-				const { sess } = ST;
-				if (!sess || sess.pos >= sess.deck.length) return;
-				const e = sess.deck[sess.pos];
+				const s = ST.sess;
+				if (!s || s.pos >= s.deck.length) return;
+				const e = s.deck[s.pos];
 				ST.holds[e.i.toString()] = addDays(today(), HOLD);
-				sess.deck.splice(sess.pos, 1);
-				if (sess.pos >= sess.deck.length)
-					sess.pos = Math.max(0, sess.deck.length - 1);
+				s.deck.splice(s.pos, 1);
+				if (s.pos >= s.deck.length) s.pos = Math.max(0, s.deck.length - 1);
 				save();
-				toast(`Card held · returns ${addDays(today(), HOLD)}`);
+				toast(`Held · returns ${addDays(today(), HOLD)}`);
 				anim("R");
 				render();
 			}
@@ -10613,7 +10625,7 @@
 				c.classList.add(d === "R" ? "aR" : "aL");
 			}
 
-			/* ═══ SWIPE ═══ */
+			/* ── Touch ── */
 			let tx = 0,
 				ty = 0;
 			document.addEventListener(
@@ -10636,65 +10648,61 @@
 				{ passive: true },
 			);
 
-			/* ═══ KEYBOARD ═══ */
+			/* ── Keyboard ── */
 			document.addEventListener("keydown", (e) => {
 				if (e.key === "ArrowRight" || e.key === " ") goNext();
 				else if (e.key === "ArrowLeft") goPrev();
 				else if (e.key.toLowerCase() === "h") doHold();
 			});
 
-			/* ═══ STATS ═══ */
+			/* ── Stats ── */
 			function openStats() {
-				const d = today();
-				document.getElementById("s-tot").textContent =
-					P.length.toLocaleString();
-				document.getElementById("s-seen").textContent =
-					ST.nextIdx.toLocaleString();
-				document.getElementById("s-today").textContent = (
+				document.getElementById("stot").textContent = P.length.toLocaleString();
+				document.getElementById("sseen").textContent = (
+					ST.nextIdx || 0
+				).toLocaleString();
+				document.getElementById("stoday").textContent = (
 					ST.sess ? ST.sess.deck.length : 0
 				).toLocaleString();
-				document.getElementById("s-held").textContent = Object.keys(
-					ST.holds,
+				document.getElementById("sheld").textContent = Object.keys(
+					ST.holds || {},
 				).length.toLocaleString();
-				document.getElementById("s-days").textContent = (
+				document.getElementById("sdays").textContent = (
 					ST.days || 1
 				).toLocaleString();
-				document.getElementById("s-batch").textContent = Math.floor(
-					ST.nextIdx / BATCH,
+				document.getElementById("sbatch").textContent = Math.floor(
+					(ST.nextIdx || 0) / BATCH,
 				).toLocaleString();
-				document.getElementById("s-stor").textContent =
+				document.getElementById("sstor").textContent =
 					storType === "cloud"
 						? "☁ Cloud (Claude)"
 						: storType === "local"
-							? "💾 Device (localStorage)"
-							: "⚠ None — progress may be lost";
-				document.getElementById("overlay").classList.add("on");
+							? "💾 Device"
+							: "⚠ None";
+				document.getElementById("ov").classList.add("on");
 			}
 			function closeStats(e) {
-				if (!e || e.target === document.getElementById("overlay"))
-					document.getElementById("overlay").classList.remove("on");
+				if (!e || e.target === document.getElementById("ov"))
+					document.getElementById("ov").classList.remove("on");
 			}
-
-			/* ═══ TOAST ═══ */
-			let tTimer;
-			function toast(msg) {
-				const t = document.getElementById("toast");
-				t.textContent = msg;
-				t.classList.add("on");
-				clearTimeout(tTimer);
-				tTimer = setTimeout(() => t.classList.remove("on"), 2600);
-			}
-
-			/* ═══ RESET ═══ */
 			async function resetAll() {
-				ST = defaultState();
+				ST = { nextIdx: 0, batches: [], holds: {}, days: 0, sess: null };
 				await save();
 				closeStats();
 				location.reload();
 			}
 
-			/* ═══ INIT ═══ */
-			loadAndInit();
+			/* ── Toast ── */
+			let tt;
+			function toast(m) {
+				const t = document.getElementById("toast");
+				t.textContent = m;
+				t.classList.add("on");
+				clearTimeout(tt);
+				tt = setTimeout(() => t.classList.remove("on"), 2600);
+			}
+
+			init();
 		</script>
 	</body>
 </html>
